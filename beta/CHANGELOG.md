@@ -1,5 +1,15 @@
 # EVOLVE Beta — Histórico de versões
 
+## 0.4 — 7 de dezembro de 2026
+
+- **Personalizar:** nova tela com modo (automático/escuro/claro), 8 paletas + cores próprias, 5 fundos, efeitos (aurora, grade, pontos), 4 fontes, tamanho da interface, cantos, animações on/off, ícones das áreas, frase pessoal e blocos da tela inicial. Botão “Surpreenda-me”. Tudo salvo no espaço e no backup.
+- **Mascote Evo:** reage à semana (radiante, feliz, tranquilo, triste, chorando, dormindo e comemorando), ganha XP e cresce de semente a flor. Nome, cor e acessório personalizáveis. Comemora conclusões e check-ins.
+- **Criar meta com o Evo:** sugestões baseadas em prioridades sem meta, sono e energia dos check-ins, metas batidas (subir nível) e pendências de reuniões. A sugestão abre o formulário já preenchido.
+- **Reuniões:** importa as anotações do Gemini (Google Meet) por texto colado, arquivo .txt/.html ou Google Drive (escopo `drive.meet.readonly`). Lê “Próximas etapas”, identifica responsável e prazo e separa em Para você, Te envolvem e Acompanhar. Revisão antes de criar, deduplicação, agendamento na agenda e histórico com resumo.
+- Cache da PWA atualizado para `evolve-beta-v4-plus`.
+
+**Para a busca automática no Google:** ativar a Google Drive API no projeto do Google Cloud, adicionar o escopo `https://www.googleapis.com/auth/drive.meet.readonly` na tela de consentimento e preencher `googleClientId` em `config.js`. É um escopo restrito: em modo de teste funciona para os testadores cadastrados; para uso público exige verificação do Google.
+
 ## 0.3 — 28 de outubro de 2026
 
 - UX Research opcional: consentimento, revogação e exportação de dados locais.
