@@ -47,12 +47,12 @@ const HOME_BLOCKS={mascot:'Mascote',stats:'Números da semana',goals:'Prioridade
 const DESIGN_SYSTEMS={vagafacil:{label:'VagaFácil',desc:'Papel claro, preto, roxo #BF00FF e azul #00A3FF. Plus Jakarta Sans + Barlow Condensed.',set:{preset:'vagafacil',bg:'papel',fx:'nenhum',font:'jakarta',radius:'suave',mode:'light'}},classico:{label:'EVOLVE clássico',desc:'O visual original da Beta: azul-noite, menta e aurora.',set:{preset:'aurora',bg:'noite',fx:'aurora',font:'sistema',radius:'suave',mode:'auto'}}};
 function defaults(){return {ds:'vagafacil',preset:'vagafacil',accent:'#bf00ff',accent2:'#00a3ff',bg:'papel',fx:'nenhum',font:'jakarta',size:1,radius:'suave',motion:true,mode:'light',
  mascot:{species:'broto',name:'Evo',color:'auto',accessory:'nenhum',show:true,sidebar:true,talk:true},
- motto:'Consistência, não perfeição.',myNames:'',emojis:{},home:{mascot:true,stats:true,goals:true,today:true,meetings:true,research:true}}}
+ motto:'Consistência, não perfeição.',myNames:'',emojis:{},unlocked:[],home:{mascot:true,stats:true,goals:true,today:true,meetings:true,research:true}}}
 function normalize(c){const d=defaults();c=c&&typeof c==='object'?c:{};const o={...d,...c,mascot:{...d.mascot,...(c.mascot||{})},home:{...d.home,...(c.home||{})},emojis:{...(c.emojis||{})}};
  if(!DESIGN_SYSTEMS[o.ds])o.ds='vagafacil';if(!PRESETS[o.preset]&&o.preset!=='custom')o.preset='vagafacil';if(!BGS[o.bg])o.bg='papel';if(!['nenhum','aurora','grade','pontos'].includes(o.fx))o.fx='aurora';if(!FONTS[o.font])o.font='jakarta';
  o.size=Math.max(0,Math.min(3,Number.isInteger(o.size)?o.size:1));if(!['reto','suave','redondo'].includes(o.radius))o.radius='suave';if(!['auto','dark','light'].includes(o.mode))o.mode='auto';
  o.accent=validHex(o.accent,d.accent);o.accent2=validHex(o.accent2,d.accent2);o.motto=String(o.motto||'').slice(0,90);o.myNames=String(o.myNames||'').slice(0,160);
- if(!ACCESSORIES[o.mascot.accessory])o.mascot.accessory='nenhum';if(!SPECIES[o.mascot.species])o.mascot.species='broto';o.mascot.name=String(o.mascot.name||'Evo').slice(0,18)||'Evo';
+ if(!ACCESSORIES[o.mascot.accessory])o.mascot.accessory='nenhum';o.unlocked=Array.isArray(c.unlocked)?c.unlocked.filter(k=>SPECIES[k]?.locked):[];if(!SPECIES[o.mascot.species]||(SPECIES[o.mascot.species].locked&&!o.unlocked.includes(o.mascot.species)))o.mascot.species='broto';o.mascot.name=String(o.mascot.name||'Evo').slice(0,18)||'Evo';
  if(o.mascot.color!=='auto')o.mascot.color=validHex(o.mascot.color,'auto');
  for(const k of Object.keys(o.emojis))o.emojis[k]=String(o.emojis[k]||'').slice(0,4);return o}
 
@@ -88,7 +88,13 @@ const SPECIES={
  miau:{label:'Gato',name:'Miau',auto:'#ffb37a',desc:'Um gato curioso que ganha rabo, sininho e brilho.',stages:['Filhote','Curioso','Aventureiro','Lendário']},
  nimbus:{label:'Nuvem',name:'Nimbus',auto:'#e6ecff',desc:'Uma nuvem que abre o céu e solta arco-íris.',stages:['Névoa','Nuvem','Arco-íris','Céu aberto']},
  faisca:{label:'Chama',name:'Faísca',auto:'#ff9a52',desc:'Uma chama que vira fogueira de motivação.',stages:['Faísca','Chama','Fogueira','Estrela']},
- pingo:{label:'Gota',name:'Pingo',auto:'#7cc8ff',desc:'Uma gota que cresce até virar oceano.',stages:['Gota','Riacho','Rio','Oceano']}};
+ pingo:{label:'Gota',name:'Pingo',auto:'#7cc8ff',desc:'Uma gota que cresce até virar oceano.',stages:['Gota','Riacho','Rio','Oceano']},
+ chimp:{label:'Chimpanzé',name:'NoSenSe',auto:'#6b4a3a',locked:true,desc:'Edição especial NoSenSe Creations: ganha fones, óculos e o cachimbo de bolhas.',stages:['Filhote','Curioso','Estiloso','Lenda NoSenSe']}};
+/* Desbloqueio: só o hash fica no código. Para trocar o código, rode no console: await EvolvePlus.hashCode('NOVOCODIGO') e cole o resultado aqui. */
+const UNLOCKS={chimp:'b5e179043868a88c8ec1ead7cef8fdf583daedc73e79cc54add2bce4aa7a43db'};
+const normCode=c=>String(c||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+async function hashCode(code){const data=new TextEncoder().encode('evolve|'+normCode(code));const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function tryUnlock(code){if(!crypto?.subtle)throw Error('Navegador sem suporte a verificação segura.');const h=await hashCode(code);return Object.keys(UNLOCKS).filter(k=>UNLOCKS[k]===h)}
 function stageName(sp,st){return (SPECIES[sp]||SPECIES.broto).stages[Math.max(0,Math.min(3,st))]}
 function levelFromXp(xp){const level=Math.floor(Math.sqrt(Math.max(0,xp)/25))+1;const cur=25*(level-1)**2,next=25*level**2;return {level,cur,next,pct:Math.round((xp-cur)/(next-cur)*100),stage:level>=7?3:level>=4?2:level>=2?1:0}}
 /* m: {goals,planned,done,streak,checkedToday,missed3,overdueTasks,xp} */
@@ -148,6 +154,12 @@ function svg(opts){const {mood:md='feliz',stage=1,color='#8af0d0',accessory='nen
   case'faisca':{const flame='M60 14 C70 32 97 46 97 76 C97 96 81 107 60 107 C39 107 23 96 23 76 C23 58 35 50 41 36 C45 48 51 50 53 43 C55 33 55 24 60 14Z';
    bodyS=`${arms}<path class="evo-flicker" d="${flame}" fill="${body}"/><path d="M60 52 C67 62 84 70 84 86 C84 98 73 104 60 104 C47 104 36 98 36 86 C36 74 48 68 60 52Z" fill="${mix(color,'#fff6c8',.6)}" opacity=".75"/>`;
    deco=[ '',sparkle(92,40,4),sparkle(92,40,4)+sparkle(26,48,3.5,'#ff9ebb'),sparkle(92,40,5)+sparkle(26,48,4,'#ff9ebb')+sparkle(60,8,5,'#7cc8ff')][st];dy=-6;break}
+  case'chimp':{const tan=mix(color,'#f3d2ad',.72),dark=mix(color,'#140c08',.35);
+   const phones=`<path d="M20 60 Q20 20 60 20 Q100 20 100 60" stroke="#121212" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="5" y="56" width="17" height="28" rx="8" fill="#121212"/><rect x="98" y="56" width="17" height="28" rx="8" fill="#121212"/><rect x="9" y="61" width="9" height="18" rx="4.5" fill="#bf00ff"/><rect x="102" y="61" width="9" height="18" rx="4.5" fill="#00a3ff"/>`;
+   const shades=`<g transform="rotate(-4 60 41)"><rect x="34" y="34" width="22" height="12" rx="5" fill="#121212"/><rect x="64" y="34" width="22" height="12" rx="5" fill="#121212"/><path d="M56 39 h8" stroke="#121212" stroke-width="3"/><path d="M38 37 l7 0" stroke="#fff" stroke-width="1.6" opacity=".5" stroke-linecap="round"/><path d="M68 37 l7 0" stroke="#fff" stroke-width="1.6" opacity=".5" stroke-linecap="round"/></g>`;
+   const pipe=`<path d="M68 90 q10 2 16 -2" stroke="#3a2518" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M82 82 h9 v8 q0 5 -5 5 h0 q-4 0 -4 -5z" fill="#5a3a26"/><rect x="81" y="80" width="11" height="3.5" rx="1.5" fill="#3a2518"/><circle class="evo-bubble-up" cx="90" cy="70" r="3.6" fill="none" stroke="#bfe6ff" stroke-width="1.5"/><circle class="evo-bubble-up b2" cx="96" cy="62" r="2.6" fill="none" stroke="#f0c2ff" stroke-width="1.4"/>`;
+   bodyS=`<ellipse class="evo-arm l" cx="22" cy="90" rx="7" ry="9.5" fill="${dark}"/><ellipse class="evo-arm r" cx="98" cy="90" rx="7" ry="9.5" fill="${dark}"/><circle cx="18" cy="70" r="12" fill="${color}"/><circle cx="102" cy="70" r="12" fill="${color}"/><circle cx="18" cy="70" r="7" fill="${tan}"/><circle cx="102" cy="70" r="7" fill="${tan}"/><path d="${blob}" fill="${color}"/><path d="M60 54 C70 47 89 52 89 65 C89 73 85 77 85 82 C85 97 74 105 60 105 C46 105 35 97 35 82 C35 77 31 73 31 65 C31 52 50 47 60 54Z" fill="${tan}"/><path d="M48 34 q12 -6 24 0" stroke="${dark}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="56" cy="79" rx="1.6" ry="1.2" fill="#4a3022"/><ellipse cx="64" cy="79" rx="1.6" ry="1.2" fill="#4a3022"/>`;
+   deco=(st>=1&&accessory!=='fones'?phones:'')+(st>=2&&!['oculos','bone','coroa'].includes(accessory)?shades:'')+(st>=3?pipe+sparkle(26,30,5,'#ff00ff'):'');dy=0;break}
   case'pingo':{const drop='M60 14 C72 36 100 56 100 78 C100 96 82 107 60 107 C38 107 20 96 20 78 C20 56 48 36 60 14Z';
    bodyS=`${arms}<path d="${drop}" fill="${body}"/><ellipse cx="60" cy="92" rx="25" ry="12" fill="${belly}" opacity=".6"/><path d="M46 42 q-8 12 -9 24" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>`;
    deco=['',`<circle class="evo-bubble-up" cx="96" cy="44" r="4" fill="none" stroke="${shade}" stroke-width="1.6"/>`,`<circle class="evo-bubble-up" cx="96" cy="44" r="4" fill="none" stroke="${shade}" stroke-width="1.6"/><circle class="evo-bubble-up b2" cx="24" cy="52" r="3" fill="none" stroke="${shade}" stroke-width="1.4"/>`,
@@ -232,6 +244,6 @@ function parse(input,opts={}){const me=names(opts.myNames);const lines=String(in
 /* Converte HTML (Docs exportado) em texto simples preservando quebras */
 function htmlToText(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');doc.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));doc.querySelectorAll('li').forEach(li=>li.prepend('- '));doc.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr').forEach(el=>el.append('\n'));return (doc.body?.textContent||'').replace(/\n{3,}/g,'\n\n')}
 
-window.EvolvePlus={SPECIES,stageName,DESIGN_SYSTEMS,lum,PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
+window.EvolvePlus={hashCode,tryUnlock,SPECIES,stageName,DESIGN_SYSTEMS,lum,PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
  mascot:{svg,mood,line,levelFromXp},suggestions,TEMPLATES,meetings:{parse,htmlToText,dueFrom,names}};
 })();
