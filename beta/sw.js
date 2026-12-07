@@ -1,7 +1,8 @@
 /* EVOLVE Beta — cache por rota: o Research Lab offline nunca deve virar a Home. */
-const CACHE = 'evolve-beta-v4-plus';
+const CACHE = 'evolve-beta-v4-plus-2';
 const ASSETS = [
   './', './index.html', './styles.css', './plus.css', './app.js', './plus.js', './research.js', './config.js',
+  ...['radiante','feliz','tranquilo','triste','chorando','dormindo','festa','amor','estilosa'].map(n => `./mascots/sasah/${n}.webp`),
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './apple-touch-icon.png', './privacidade.html', './research.html',
   './research-dashboard.js', './research-dashboard.css'
