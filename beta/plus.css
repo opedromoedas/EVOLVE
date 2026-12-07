@@ -281,3 +281,21 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0}
 :root[data-ds="vagafacil"] .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.42)}
 @media (hover:hover){:root[data-ds="vagafacil"] .hero .btn.ghost:hover{background:#fff;color:var(--ds-ink);border-color:#fff}}
 @media (max-width:760px){.evo-card{grid-template-columns:auto 1fr;gap:14px}.evo-stage{width:96px}.evo-stage .evo{width:96px;height:96px}.evo-actions .sugg-chip:nth-of-type(n+3){display:none}}
+
+/* ---------- Família de mascotes ---------- */
+.species-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:12px 0 4px}
+.species{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 10px 13px;border:1.5px solid var(--border);border-radius:16px;background:var(--surface2);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.species b{font-size:13px}.species small{font-size:11px;color:var(--muted);line-height:1.35}
+.species.on{border-color:var(--fill-a,var(--mint));box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18);background:var(--surface)}
+@media (hover:hover){.species:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.5)}}
+.species-grid.compact{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.species-grid.compact .species{padding:8px 4px;border-radius:12px;gap:2px}.species-grid.compact .species b{font-size:10.5px}
+@media (max-width:560px){.species-grid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.evo-glow{transform-box:fill-box;transform-origin:center;animation:evo-glow 1.8s ease-in-out infinite}
+.evo-twinkle{transform-box:fill-box;transform-origin:center;animation:evo-twinkle 2.4s ease-in-out infinite}
+.evo-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:evo-flicker 1.3s ease-in-out infinite alternate}
+.evo-bubble-up{animation:evo-bubble-up 3s ease-in infinite}.evo-bubble-up.b2{animation-delay:1.4s}
+@keyframes evo-glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.18)}}
+@keyframes evo-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.6) rotate(45deg)}}
+@keyframes evo-flicker{from{transform:scale(1,1) skewX(0)}to{transform:scale(1.02,.97) skewX(-1.5deg)}}
+@keyframes evo-bubble-up{0%{transform:translateY(6px);opacity:0}25%{opacity:1}100%{transform:translateY(-14px);opacity:0}}

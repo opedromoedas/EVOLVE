@@ -46,13 +46,13 @@ const HOME_BLOCKS={mascot:'Mascote',stats:'Números da semana',goals:'Prioridade
 
 const DESIGN_SYSTEMS={vagafacil:{label:'VagaFácil',desc:'Papel claro, preto, roxo #BF00FF e azul #00A3FF. Plus Jakarta Sans + Barlow Condensed.',set:{preset:'vagafacil',bg:'papel',fx:'nenhum',font:'jakarta',radius:'suave',mode:'light'}},classico:{label:'EVOLVE clássico',desc:'O visual original da Beta: azul-noite, menta e aurora.',set:{preset:'aurora',bg:'noite',fx:'aurora',font:'sistema',radius:'suave',mode:'auto'}}};
 function defaults(){return {ds:'vagafacil',preset:'vagafacil',accent:'#bf00ff',accent2:'#00a3ff',bg:'papel',fx:'nenhum',font:'jakarta',size:1,radius:'suave',motion:true,mode:'light',
- mascot:{name:'Evo',color:'auto',accessory:'nenhum',show:true,sidebar:true,talk:true},
+ mascot:{species:'broto',name:'Evo',color:'auto',accessory:'nenhum',show:true,sidebar:true,talk:true},
  motto:'Consistência, não perfeição.',myNames:'',emojis:{},home:{mascot:true,stats:true,goals:true,today:true,meetings:true,research:true}}}
 function normalize(c){const d=defaults();c=c&&typeof c==='object'?c:{};const o={...d,...c,mascot:{...d.mascot,...(c.mascot||{})},home:{...d.home,...(c.home||{})},emojis:{...(c.emojis||{})}};
  if(!DESIGN_SYSTEMS[o.ds])o.ds='vagafacil';if(!PRESETS[o.preset]&&o.preset!=='custom')o.preset='vagafacil';if(!BGS[o.bg])o.bg='papel';if(!['nenhum','aurora','grade','pontos'].includes(o.fx))o.fx='aurora';if(!FONTS[o.font])o.font='jakarta';
  o.size=Math.max(0,Math.min(3,Number.isInteger(o.size)?o.size:1));if(!['reto','suave','redondo'].includes(o.radius))o.radius='suave';if(!['auto','dark','light'].includes(o.mode))o.mode='auto';
  o.accent=validHex(o.accent,d.accent);o.accent2=validHex(o.accent2,d.accent2);o.motto=String(o.motto||'').slice(0,90);o.myNames=String(o.myNames||'').slice(0,160);
- if(!ACCESSORIES[o.mascot.accessory])o.mascot.accessory='nenhum';o.mascot.name=String(o.mascot.name||'Evo').slice(0,18)||'Evo';
+ if(!ACCESSORIES[o.mascot.accessory])o.mascot.accessory='nenhum';if(!SPECIES[o.mascot.species])o.mascot.species='broto';o.mascot.name=String(o.mascot.name||'Evo').slice(0,18)||'Evo';
  if(o.mascot.color!=='auto')o.mascot.color=validHex(o.mascot.color,'auto');
  for(const k of Object.keys(o.emojis))o.emojis[k]=String(o.emojis[k]||'').slice(0,4);return o}
 
@@ -82,6 +82,14 @@ function surprise(){const pick=o=>o[Math.floor(Math.random()*o.length)];const hu
 /* ---------- Mascote ---------- */
 const MOODS={radiante:'Radiante',feliz:'Feliz',tranquilo:'Tranquilo',triste:'Triste',chorando:'Chorando',dormindo:'Dormindo',festa:'Comemorando'};
 const STAGES=['Semente','Broto','Folhagem','Florescer'];
+const SPECIES={
+ broto:{label:'Broto',name:'Evo',auto:null,desc:'Uma sementinha que vira flor com as suas metas.',stages:['Semente','Broto','Folhagem','Florescer']},
+ bit:{label:'Robô',name:'Bit',auto:'#9fb4ff',desc:'Um robô que faz upgrade a cada conquista.',stages:['Protótipo','Beta','Versão 1.0','Turbo']},
+ miau:{label:'Gato',name:'Miau',auto:'#ffb37a',desc:'Um gato curioso que ganha rabo, sininho e brilho.',stages:['Filhote','Curioso','Aventureiro','Lendário']},
+ nimbus:{label:'Nuvem',name:'Nimbus',auto:'#e6ecff',desc:'Uma nuvem que abre o céu e solta arco-íris.',stages:['Névoa','Nuvem','Arco-íris','Céu aberto']},
+ faisca:{label:'Chama',name:'Faísca',auto:'#ff9a52',desc:'Uma chama que vira fogueira de motivação.',stages:['Faísca','Chama','Fogueira','Estrela']},
+ pingo:{label:'Gota',name:'Pingo',auto:'#7cc8ff',desc:'Uma gota que cresce até virar oceano.',stages:['Gota','Riacho','Rio','Oceano']}};
+function stageName(sp,st){return (SPECIES[sp]||SPECIES.broto).stages[Math.max(0,Math.min(3,st))]}
 function levelFromXp(xp){const level=Math.floor(Math.sqrt(Math.max(0,xp)/25))+1;const cur=25*(level-1)**2,next=25*level**2;return {level,cur,next,pct:Math.round((xp-cur)/(next-cur)*100),stage:level>=7?3:level>=4?2:level>=2?1:0}}
 /* m: {goals,planned,done,streak,checkedToday,missed3,overdueTasks,xp} */
 function mood(m){if(!m.goals)return {key:'dormindo',score:50};
@@ -90,15 +98,15 @@ function mood(m){if(!m.goals)return {key:'dormindo',score:50};
  const key=score>=78?'radiante':score>=58?'feliz':score>=38?'tranquilo':score>=18?'triste':'chorando';return {key,score}}
 const LINES={
  dormindo:n=>[`Zzz… Quando você criar sua primeira meta, eu acordo! Quer que eu te ajude, ${n}?`,`Ainda estou em modo semente. Uma meta pequena já me faz brotar.`],
- radiante:n=>[`Que semana, ${n}! Estou brotando de orgulho 🌱✨`,`Você está no ritmo. Que tal subir o nível de uma meta?`,`Sequência firme. Eu poderia fazer uma dancinha agora.`],
+ radiante:n=>[`Que semana, ${n}! Estou explodindo de orgulho ✨`,`Você está no ritmo. Que tal subir o nível de uma meta?`,`Sequência firme. Eu poderia fazer uma dancinha agora.`],
  feliz:n=>[`Estamos indo bem, ${n}. Mais uma atividade e eu fico radiante!`,`Gosto do seu ritmo. Já registrou seu dia hoje?`],
  tranquilo:n=>[`Tudo sob controle, mas sei que dá para crescer mais um pouco.`,`Um passo pequeno hoje já muda meu humor. Bora?`],
  triste:n=>[`Senti sua falta essa semana, ${n}. Que tal uma tarefa de 10 minutos?`,`Algumas atividades ficaram para trás. Posso replanejar com você.`],
  chorando:n=>[`Snif… nossas metas estão paradas. Vamos recomeçar pequeno?`,`Não precisa recuperar tudo. Só uma coisa hoje e eu já sorrio.`],
- festa:n=>[`UHUL! Mandou bem, ${n}! 🎉`,`Mais uma concluída! Estou crescendo! 🌿`,`Isso! Cada check vira folha nova em mim.`]};
+ festa:n=>[`UHUL! Mandou bem, ${n}! 🎉`,`Mais uma concluída! Estou crescendo! 🌿`,`Isso! Cada check me faz crescer.`]};
 function line(key,name,seed=0){const arr=(LINES[key]||LINES.tranquilo)(name||'você');return arr[Math.abs(seed)%arr.length]}
 
-function svg(opts){const {mood:md='feliz',stage=1,color='#8af0d0',accessory='nenhum',size=120,label='Mascote'}=opts;const ink='#1d2b3a',body=color,belly=mix(color,'#ffffff',.45),shade=mix(color,'#0b1221',.18);
+function svg(opts){const {mood:md='feliz',stage=1,color='#8af0d0',accessory='nenhum',size=120,label='Mascote',species='broto'}=opts;const ink='#1d2b3a',body=color,belly=mix(color,'#ffffff',.45),shade=mix(color,'#0b1221',.18);
  const sprout=[`<path d="M60 31 q-1 -6 2 -9" stroke="#3f9a5c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="62.5" cy="21.5" r="3" fill="#6cc47f"/>`,
   `<path d="M60 31 q-1 -9 1 -15" stroke="#3f9a5c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M61 18 q10 -9 17 -2 q-8 8 -17 2z" fill="#6cc47f"/>`,
   `<path d="M60 31 q-1 -11 1 -19" stroke="#3f9a5c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M61 17 q11 -10 19 -2 q-9 9 -19 2z" fill="#6cc47f"/><path d="M60 22 q-11 -9 -18 -1 q9 8 18 1z" fill="#57b46c"/>`,
@@ -117,9 +125,36 @@ function svg(opts){const {mood:md='feliz',stage=1,color='#8af0d0',accessory='nen
   bone:`<path d="M33 47 Q34 27 60 27 Q86 27 87 47z" fill="#ff7e6b"/><path d="M60 46 h40 q4 0 2 5 q-2 3 -8 3 h-34z" fill="#e5604f"/><circle cx="60" cy="27.5" r="2.6" fill="#e5604f"/>`,
   laco:`<g transform="translate(83 38) rotate(18)"><path d="M0 0 l-12 -7 v14z M0 0 l12 -7 v14z" fill="#ff7eb3"/><circle r="3.6" fill="#e0559a"/></g>`,
   coroa:`<path d="M43 36 l3 -15 l8 9 l6 -13 l6 13 l8 -9 l3 15z" fill="#ffd36e" stroke="#c99a2e" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="30" r="2.2" fill="#ff7e9d"/>`}[accessory]||'';
- const showSprout=!['bone','coroa'].includes(accessory);
+ const SP=SPECIES[species]?species:'broto',st=Math.max(0,Math.min(3,stage)),hatless=['bone','coroa'].includes(accessory);
+ const blob='M60 31 C89 31 101 53 101 75 C101 97 83 107 60 107 C37 107 19 97 19 75 C19 53 31 31 60 31Z';
+ const arms=`<ellipse class="evo-arm l" cx="22" cy="82" rx="7" ry="9.5" fill="${shade}"/><ellipse class="evo-arm r" cx="98" cy="82" rx="7" ry="9.5" fill="${shade}"/>`;
+ const shine=`<ellipse cx="43" cy="47" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-24 43 47)"/>`;
+ const cheeks=`<circle cx="38" cy="81" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="82" cy="81" r="5" fill="#ff8fa3" opacity=".45"/>`;
+ const sparkle=(x,y,r=4,c='#ffd36e')=>`<path class="evo-twinkle" d="M${x} ${y-r} L${x+r*.3} ${y-r*.3} L${x+r} ${y} L${x+r*.3} ${y+r*.3} L${x} ${y+r} L${x-r*.3} ${y+r*.3} L${x-r} ${y} L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+ let back='',bodyS='',deco='',dy=0,face=true;
+ switch(SP){
+  case'broto':bodyS=`${arms}<path d="${blob}" fill="${body}"/><ellipse cx="60" cy="90" rx="23" ry="14" fill="${belly}" opacity=".7"/>${shine}`;deco=hatless?'':sprout;break;
+  case'bit':{const ant=['<rect x="57" y="30" width="6" height="9" rx="2" fill="'+shade+'"/>',
+    '<path d="M60 39 V24" stroke="'+shade+'" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="21" r="4.5" fill="#ff7e9d"/>',
+    '<path d="M60 39 V22" stroke="'+shade+'" stroke-width="3" stroke-linecap="round"/><circle class="evo-glow" cx="60" cy="18" r="5.5" fill="#ffd36e"/><path d="M50 14 q-4 4 0 8M70 14 q4 4 0 8" stroke="#ffd36e" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    '<path d="M52 39 L44 22M68 39 L76 22" stroke="'+shade+'" stroke-width="3" stroke-linecap="round"/><circle class="evo-glow" cx="43" cy="19" r="5" fill="#7cc8ff"/><circle class="evo-glow" cx="77" cy="19" r="5" fill="#ff7e9d"/>'+sparkle(60,20,6)][st];
+   bodyS=`<rect x="10" y="66" width="10" height="16" rx="4" fill="${shade}"/><rect x="100" y="66" width="10" height="16" rx="4" fill="${shade}"/><rect x="18" y="38" width="84" height="68" rx="16" fill="${body}"/><rect x="28" y="50" width="64" height="46" rx="11" fill="${mix(color,'#ffffff',.72)}"/><rect x="24" y="99" width="12" height="4" rx="2" fill="${shade}" opacity=".6"/><rect x="84" y="99" width="12" height="4" rx="2" fill="${shade}" opacity=".6"/><circle cx="26" cy="45" r="2" fill="#fff" opacity=".5"/><circle cx="94" cy="45" r="2" fill="#fff" opacity=".5"/>`;deco=hatless?'':ant;dy=8;break}
+  case'miau':{const tail=st>=1?`<path d="M94 96 q22 -4 14 -30 q-3 -9 -9 -6" stroke="${shade}" stroke-width="8" fill="none" stroke-linecap="round"/>`:'';
+   back=tail;bodyS=`${arms}<path d="M30 52 L33 22 L52 38Z M90 52 L87 22 L68 38Z" fill="${body}"/><path d="M35 44 L36 29 L46 37Z M85 44 L84 29 L74 37Z" fill="#ff9ebb" opacity=".75"/><path d="${blob}" fill="${body}"/><ellipse cx="60" cy="90" rx="23" ry="14" fill="${belly}" opacity=".7"/>${shine}<path d="M31 80 h-14M31 85 l-13 4M89 80 h14M89 85 l13 4" stroke="${mix(color,'#1d2b3a',.55)}" stroke-width="1.6" stroke-linecap="round"/>`;
+   deco=(st>=2?`<path d="M38 98 q22 10 44 0" stroke="#e5604f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="103" r="4.5" fill="#ffd36e" stroke="#c99a2e" stroke-width="1.2"/>`:'')+(st>=3?sparkle(28,28,5)+sparkle(96,32,4,'#ff9ebb'):'');break}
+  case'nimbus':{back=[ '',sparkle(98,30,5),`<g fill="none" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M10 92 A50 72 0 0 1 110 92" stroke="#ff9ebb"/><path d="M16 92 A44 66 0 0 1 104 92" stroke="#ffd36e"/><path d="M22 92 A38 60 0 0 1 98 92" stroke="#7cc8ff"/></g>`,
+    `<circle class="evo-glow" cx="100" cy="22" r="11" fill="#ffd36e"/><g fill="none" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M10 92 A50 72 0 0 1 110 92" stroke="#ff9ebb"/><path d="M16 92 A44 66 0 0 1 104 92" stroke="#ffd36e"/><path d="M22 92 A38 60 0 0 1 98 92" stroke="#7cc8ff"/></g>`][st];
+   bodyS=`<g fill="${body}"><circle cx="38" cy="76" r="21"/><circle cx="60" cy="62" r="27"/><circle cx="84" cy="76" r="20"/><rect x="24" y="76" width="74" height="30" rx="15"/></g><ellipse cx="60" cy="92" rx="26" ry="11" fill="${belly}" opacity=".6"/><ellipse cx="47" cy="47" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-24 47 47)"/>`;dy=4;break}
+  case'faisca':{const flame='M60 14 C70 32 97 46 97 76 C97 96 81 107 60 107 C39 107 23 96 23 76 C23 58 35 50 41 36 C45 48 51 50 53 43 C55 33 55 24 60 14Z';
+   bodyS=`${arms}<path class="evo-flicker" d="${flame}" fill="${body}"/><path d="M60 52 C67 62 84 70 84 86 C84 98 73 104 60 104 C47 104 36 98 36 86 C36 74 48 68 60 52Z" fill="${mix(color,'#fff6c8',.6)}" opacity=".75"/>`;
+   deco=[ '',sparkle(92,40,4),sparkle(92,40,4)+sparkle(26,48,3.5,'#ff9ebb'),sparkle(92,40,5)+sparkle(26,48,4,'#ff9ebb')+sparkle(60,8,5,'#7cc8ff')][st];dy=-6;break}
+  case'pingo':{const drop='M60 14 C72 36 100 56 100 78 C100 96 82 107 60 107 C38 107 20 96 20 78 C20 56 48 36 60 14Z';
+   bodyS=`${arms}<path d="${drop}" fill="${body}"/><ellipse cx="60" cy="92" rx="25" ry="12" fill="${belly}" opacity=".6"/><path d="M46 42 q-8 12 -9 24" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>`;
+   deco=['',`<circle class="evo-bubble-up" cx="96" cy="44" r="4" fill="none" stroke="${shade}" stroke-width="1.6"/>`,`<circle class="evo-bubble-up" cx="96" cy="44" r="4" fill="none" stroke="${shade}" stroke-width="1.6"/><circle class="evo-bubble-up b2" cx="24" cy="52" r="3" fill="none" stroke="${shade}" stroke-width="1.4"/>`,
+    `<circle class="evo-bubble-up" cx="96" cy="44" r="4" fill="none" stroke="${shade}" stroke-width="1.6"/><circle class="evo-bubble-up b2" cx="24" cy="52" r="3" fill="none" stroke="${shade}" stroke-width="1.4"/><g transform="translate(60 26)"><path d="M0 0 q-9 -4 -10 -12 q8 0 10 8 q2 -8 10 -8 q-1 8 -10 12z" fill="#6cc47f"/></g>`][st];dy=-6;break}
+ }
  const confetti=md==='festa'?`<g class="evo-confetti">${[[18,30,'#ffd36e'],[102,28,'#ff9ebb'],[12,62,'#83a7ff'],[108,58,'#8af0d0'],[28,14,'#c9a6ff'],[94,12,'#ffa86b']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="5" height="5" rx="1.2" fill="${c}" style="animation-delay:${i*90}ms"/>`).join('')}</g>`:'';
- return `<svg class="evo evo--${md}" viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${label}">${confetti}<ellipse class="evo-shadow" cx="60" cy="110" rx="30" ry="4.5" fill="rgba(0,0,0,.18)"/><g class="evo-body">${showSprout?sprout:''}<ellipse class="evo-arm l" cx="22" cy="82" rx="7" ry="9.5" fill="${shade}"/><ellipse class="evo-arm r" cx="98" cy="82" rx="7" ry="9.5" fill="${shade}"/><path d="M60 31 C89 31 101 53 101 75 C101 97 83 107 60 107 C37 107 19 97 19 75 C19 53 31 31 60 31Z" fill="${body}"/><ellipse cx="60" cy="90" rx="23" ry="14" fill="${belly}" opacity=".7"/><ellipse cx="43" cy="47" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-24 43 47)"/><circle cx="38" cy="81" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="82" cy="81" r="5" fill="#ff8fa3" opacity=".45"/>${brows}${eyes}${mouth}${extra}${acc}</g></svg>`}
+ return `<svg class="evo evo--${md} evo-sp--${SP}" viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${label}">${confetti}<ellipse class="evo-shadow" cx="60" cy="110" rx="30" ry="4.5" fill="rgba(0,0,0,.18)"/><g class="evo-body">${back}${bodyS}${deco}${cheeks}${brows}${eyes}${mouth}${extra}${acc?`<g transform="translate(0 ${dy})">${acc}</g>`:''}</g></svg>`}
 
 /* ---------- Sugestões de metas (o Evo ajuda a criar) ---------- */
 const TEMPLATES={
@@ -197,6 +232,6 @@ function parse(input,opts={}){const me=names(opts.myNames);const lines=String(in
 /* Converte HTML (Docs exportado) em texto simples preservando quebras */
 function htmlToText(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');doc.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));doc.querySelectorAll('li').forEach(li=>li.prepend('- '));doc.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr').forEach(el=>el.append('\n'));return (doc.body?.textContent||'').replace(/\n{3,}/g,'\n\n')}
 
-window.EvolvePlus={DESIGN_SYSTEMS,lum,PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
+window.EvolvePlus={SPECIES,stageName,DESIGN_SYSTEMS,lum,PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
  mascot:{svg,mood,line,levelFromXp},suggestions,TEMPLATES,meetings:{parse,htmlToText,dueFrom,names}};
 })();
