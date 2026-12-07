@@ -159,3 +159,125 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0}
 .dot-row .color-in input[type=color]{width:32px;height:32px;border-radius:50%;padding:0;overflow:hidden;cursor:pointer}
 .color-in input[type=color]::-webkit-color-swatch-wrapper{padding:0}.color-in input[type=color]::-webkit-color-swatch{border:0;border-radius:inherit}
 .color-in input[type=color]::-moz-color-swatch{border:0;border-radius:inherit}
+
+/* =====================================================================
+   DESIGN SYSTEM VAGAFÁCIL (NoSenSe Creations) aplicado ao EVOLVE
+   Papel #F8F8F8 · Preto #121212 · Roxo #BF00FF (ação) · Azul #00A3FF · Rosa #FF00FF (realce)
+   Plus Jakarta Sans (texto/títulos) · Barlow Condensed (marca)
+   ===================================================================== */
+:root[data-ds="vagafacil"]{--ds-ink:#121212;--ds-pink:#ff00ff;--ds-grad:linear-gradient(110deg,var(--fill-a),var(--fill-b));--ds-grad2:linear-gradient(110deg,var(--fill-b),var(--ds-pink));--ds-brand:"Barlow Condensed","Arial Narrow",sans-serif;--ds-sh:0 8px 22px rgba(191,0,255,.14);--ds-sa:0 12px 32px rgba(18,18,18,.22)}
+:root[data-ds="vagafacil"] body{font-size:15px;-webkit-font-smoothing:antialiased}
+:root[data-ds="vagafacil"] :where(button,input,select,textarea):focus-visible{outline:3px solid var(--fill-a);outline-offset:2px}
+
+/* Barra lateral preta com filete em degradê (a "barra" do VagaFácil) */
+:root[data-ds="vagafacil"] .sidebar{background:var(--ds-ink);color:#fff;border-right:3px solid transparent;border-image:linear-gradient(180deg,var(--fill-a),var(--fill-b)) 1;backdrop-filter:none}
+:root[data-ds="vagafacil"] .sidebar .sidebar-label{color:rgba(255,255,255,.45)}
+:root[data-ds="vagafacil"] .sidebar .nav-btn{color:rgba(255,255,255,.7);font-weight:600}
+@media (hover:hover){:root[data-ds="vagafacil"] .sidebar .nav-btn:hover{background:rgba(255,255,255,.07);color:#fff}}
+:root[data-ds="vagafacil"] .sidebar .nav-btn.active{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 3px 0 0 var(--fill-a)}
+:root[data-ds="vagafacil"] .sidebar .nav-btn.active .nav-icon{color:#e08bff}
+:root[data-ds="vagafacil"] .sidebar .side-tip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#fff}
+:root[data-ds="vagafacil"] .sidebar .side-tip .eyebrow{color:rgba(255,255,255,.55)}
+:root[data-ds="vagafacil"] .sidebar .mood-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+:root[data-ds="vagafacil"] .sidebar .mini-user b{color:#fff}:root[data-ds="vagafacil"] .sidebar .mini-user small{color:rgba(255,255,255,.6)}
+
+/* Marca: Barlow Condensed, caixa alta, sobrenome em degradê */
+:root[data-ds="vagafacil"] .brand-mark{background:var(--ds-grad);color:#fff;font:700 28px/1 var(--ds-brand);border-radius:10px;box-shadow:var(--ds-sh)}
+:root[data-ds="vagafacil"] .brand-text{font:700 26px/1 var(--ds-brand);letter-spacing:.02em;text-transform:uppercase;color:#fff}
+:root[data-ds="vagafacil"] .brand-sub{font:500 11px var(--font);letter-spacing:.06em;color:rgba(255,255,255,.7)}
+:root[data-ds="vagafacil"] .avatar{background:var(--ds-grad);color:#fff;border-radius:50%}
+
+/* Tipografia */
+:root[data-ds="vagafacil"] .title-stack h1{font-weight:800;letter-spacing:-.025em}
+:root[data-ds="vagafacil"] .eyebrow,:root[data-ds="vagafacil"] .sidebar-label{font-weight:600;font-size:11px;letter-spacing:.2em}
+:root[data-ds="vagafacil"] .main .eyebrow{color:var(--mint)}
+:root[data-ds="vagafacil"] .section-head h2{font-weight:700;letter-spacing:-.015em}
+:root[data-ds="vagafacil"] .stat-value{font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+:root[data-ds="vagafacil"] .stat-kicker span:first-child{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2)}
+
+/* Abertura: cartão "filme" escuro com brilho roxo e azul (o cartão de resultado do VagaFácil) */
+:root[data-ds="vagafacil"] .hero{background:radial-gradient(520px 240px at 100% 0,rgba(191,0,255,.38),transparent 70%),radial-gradient(420px 220px at 0 100%,rgba(0,163,255,.28),transparent 70%),var(--ds-ink);border:0;border-radius:20px;box-shadow:var(--ds-sa);color:#fff}
+:root[data-ds="vagafacil"] .hero h2{color:#fff;font-weight:800;letter-spacing:-.025em}
+:root[data-ds="vagafacil"] .hero h2 em,:root[data-ds="vagafacil"] .onboard-left h1 span{font-style:normal;background:var(--ds-grad2);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+:root[data-ds="vagafacil"] .hero p{color:rgba(255,255,255,.74)}
+:root[data-ds="vagafacil"] .hero .eyebrow,:root[data-ds="vagafacil"] .hero-text .eyebrow{color:rgba(255,255,255,.6)!important}
+:root[data-ds="vagafacil"] .hero-orbit{background:conic-gradient(var(--fill-a),var(--fill-b) var(--progress,0%),rgba(255,255,255,.12) 0);box-shadow:0 0 42px rgba(191,0,255,.28)}
+:root[data-ds="vagafacil"] .hero-orbit::before{background:#1b1424!important}
+:root[data-ds="vagafacil"] .hero .orbit-text b{color:#fff}:root[data-ds="vagafacil"] .hero .orbit-text span{color:rgba(255,255,255,.65)}
+:root[data-ds="vagafacil"] .hero .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+@media (hover:hover){:root[data-ds="vagafacil"] .hero .btn:hover{background:#fff;color:var(--ds-ink);border-color:#fff}}
+:root[data-ds="vagafacil"] .hero .btn.primary{background:var(--fill-a);border-color:var(--fill-a);color:#fff}
+@media (hover:hover){:root[data-ds="vagafacil"] .hero .btn.primary:hover{background:#fff;color:var(--ds-ink);border-color:#fff}}
+
+/* Cartões e KPIs */
+:root[data-ds="vagafacil"] .card{border-radius:14px;box-shadow:0 2px 10px rgba(18,18,18,.04)}
+:root[data-ds="vagafacil"] .grid.four>.stat-card:first-child{background:var(--ds-grad);border:0;color:#fff;box-shadow:var(--ds-sh)}
+:root[data-ds="vagafacil"] .grid.four>.stat-card:first-child :is(.stat-kicker span,.stat-sub,.stat-value){color:#fff}
+:root[data-ds="vagafacil"] .grid.four>.stat-card:first-child .mini-icon{background:rgba(255,255,255,.18);color:#fff}
+:root[data-ds="vagafacil"] .goal-card{border-top:4px solid var(--fill-a)}
+:root[data-ds="vagafacil"] .goal-icon{border-radius:10px;background:rgba(191,0,255,.08)}
+:root[data-ds="vagafacil"] .task-row{border-radius:10px}
+:root[data-ds="vagafacil"] .empty{border:1.5px dashed rgba(191,0,255,.35);border-radius:20px;background:var(--surface)}
+
+/* Botões: contorno roxo; hover vira preto (assinatura do DS) */
+:root[data-ds="vagafacil"] .btn{min-height:44px;padding:9px 18px;border-radius:10px;border:1.5px solid var(--fill-a);background:var(--surface);color:var(--mint);font-size:13.5px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+@media (hover:hover){:root[data-ds="vagafacil"] .btn:hover{transform:translateY(-2px);box-shadow:var(--ds-sh);background:var(--ds-ink);border-color:var(--ds-ink);color:#fff}}
+:root[data-ds="vagafacil"] .btn.primary{background:var(--fill-a);border-color:var(--fill-a);color:#fff}
+@media (hover:hover){:root[data-ds="vagafacil"] .btn.primary:hover{background:var(--ds-ink);border-color:var(--ds-ink)}}
+:root[data-ds="vagafacil"] .btn.ghost{border-color:var(--border);color:var(--ink)}
+:root[data-ds="vagafacil"] .btn.small{min-height:36px;padding:5px 14px;font-size:12.5px;border-radius:10px}
+:root[data-ds="vagafacil"] .btn.danger{border-color:rgba(202,80,92,.4);color:var(--red);background:var(--surface)}
+@media (hover:hover){:root[data-ds="vagafacil"] .btn.danger:hover{background:var(--red);border-color:var(--red);color:#fff}}
+:root[data-ds="vagafacil"] .btn[disabled]{background:#f6d8f1;border-color:#f6d8f1;color:#fff;transform:none;box-shadow:none}
+:root[data-ds="vagafacil"] .section-link{color:var(--mint);font-weight:700}
+:root[data-ds="vagafacil"] .icon-button{border-radius:10px}
+@media (hover:hover){:root[data-ds="vagafacil"] .icon-button:hover{background:var(--ds-ink);color:#fff;border-color:var(--ds-ink)}}
+
+/* Selos, chips e campos */
+:root[data-ds="vagafacil"] .tag,:root[data-ds="vagafacil"] .connection-pill{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;padding:4px 11px}
+:root[data-ds="vagafacil"] .tag.accent{background:var(--fill-b);border-color:var(--fill-b);color:#fff}
+:root[data-ds="vagafacil"] .chip{min-height:34px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);font-weight:600;font-size:12.5px}
+:root[data-ds="vagafacil"] .chip.selected{background:var(--fill-a);border-color:var(--fill-a);color:#fff}
+:root[data-ds="vagafacil"] .opt.on{background:var(--fill-a);border-color:var(--fill-a);color:#fff}
+:root[data-ds="vagafacil"] :is(.field input,.field select,.field textarea,.chat-input input,#imp-names,#imp-title,#imp-date){min-height:46px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);font-size:15px}
+:root[data-ds="vagafacil"] :is(.field input,.field select,.field textarea):focus{border-color:var(--fill-a)}
+:root[data-ds="vagafacil"] .progress-fill,:root[data-ds="vagafacil"] .evo-xp span{background:var(--ds-grad)}
+:root[data-ds="vagafacil"] .check-btn.done{background:var(--fill-a);border-color:var(--fill-a);color:#fff}
+:root[data-ds="vagafacil"] .who.mine{background:var(--fill-a);color:#fff}
+:root[data-ds="vagafacil"] .who.involves{background:var(--fill-b);color:#fff;border-color:transparent}
+:root[data-ds="vagafacil"] .switch.on{background:var(--fill-a)}:root[data-ds="vagafacil"] .switch.on::after{background:#fff}
+:root[data-ds="vagafacil"] .bar{background:linear-gradient(180deg,var(--fill-b),var(--fill-a))}
+:root[data-ds="vagafacil"] .feedback-icon{background:rgba(191,0,255,.09);color:var(--mint)}
+:root[data-ds="vagafacil"] .callout{border-color:rgba(191,0,255,.28);background:rgba(191,0,255,.05)}
+:root[data-ds="vagafacil"] .bubble.me{background:var(--fill-a);color:#fff}
+
+/* Mascote, modais e avisos */
+:root[data-ds="vagafacil"] .evo-card{border-radius:20px;background:radial-gradient(420px 200px at 100% 0,rgba(191,0,255,.10),transparent 70%),radial-gradient(360px 180px at 0 100%,rgba(0,163,255,.08),transparent 70%),var(--surface)}
+:root[data-ds="vagafacil"] .sugg-chip{border-radius:999px;border:1.5px solid rgba(191,0,255,.35);background:var(--surface)}
+@media (hover:hover){:root[data-ds="vagafacil"] .sugg-chip:hover{background:var(--ds-ink);color:#fff;border-color:var(--ds-ink)}}
+:root[data-ds="vagafacil"] .modal{border-radius:20px;border-top:4px solid var(--fill-a)}
+:root[data-ds="vagafacil"] .toast{background:var(--ds-ink);color:#fff;border:0;border-left:4px solid var(--fill-a);border-radius:10px}
+:root[data-ds="vagafacil"] .research-banner{border-color:var(--fill-a);border-radius:14px}
+
+/* Abertura do app (onboarding) */
+:root[data-ds="vagafacil"] .onboard-left{background:radial-gradient(700px 360px at 90% 10%,rgba(191,0,255,.35),transparent 70%),radial-gradient(600px 320px at 0 100%,rgba(0,163,255,.25),transparent 70%),#0f0a16}
+:root[data-ds="vagafacil"] .onboard-left .eyebrow{color:rgba(255,255,255,.6)!important}
+:root[data-ds="vagafacil"] .onboard-left h1{font-weight:800;letter-spacing:-.03em}
+:root[data-ds="vagafacil"] .onboard-progress span.on{background:var(--ds-grad)}
+
+/* Navegação do celular: barra preta com filete em degradê */
+:root[data-ds="vagafacil"] .tabs-mobile{background:var(--ds-ink);border-top:3px solid transparent;border-image:var(--ds-grad) 1}
+:root[data-ds="vagafacil"] .tabs-mobile button{color:rgba(255,255,255,.62);font-weight:600}
+:root[data-ds="vagafacil"] .tabs-mobile button.active{color:#e08bff}
+
+/* Modo escuro do DS = paleta "filme" */
+:root[data-ds="vagafacil"][data-theme="dark"] .sidebar{background:#0b0710}
+:root[data-ds="vagafacil"][data-theme="dark"] .card{box-shadow:none}
+:root[data-ds="vagafacil"][data-theme="dark"] .goal-icon{background:rgba(191,0,255,.16)}
+@media (hover:hover){:root[data-ds="vagafacil"][data-theme="dark"] .btn:hover{background:#fff;border-color:#fff;color:var(--ds-ink)}}
+@media (hover:hover){:root[data-ds="vagafacil"][data-theme="dark"] .icon-button:hover{background:#fff;color:var(--ds-ink);border-color:#fff}}
+:root[data-ds="vagafacil"][data-theme="dark"] .toast{background:#251c33}
+
+:root[data-ds="vagafacil"] .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.42)}
+@media (hover:hover){:root[data-ds="vagafacil"] .hero .btn.ghost:hover{background:#fff;color:var(--ds-ink);border-color:#fff}}
+@media (max-width:760px){.evo-card{grid-template-columns:auto 1fr;gap:14px}.evo-stage{width:96px}.evo-stage .evo{width:96px;height:96px}.evo-actions .sugg-chip:nth-of-type(n+3){display:none}}

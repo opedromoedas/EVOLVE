@@ -14,6 +14,7 @@ function validHex(h,def){return hexRx.test(String(h||''))?(h[0]==='#'?h:'#'+h).t
 
 /* ---------- paletas ---------- */
 const PRESETS={
+ vagafacil:{label:'VagaFácil',d:['#d77bff','#4dc3ff'],l:['#9c00d6','#0077bd'],df:['#bf00ff','#00a3ff'],lf:['#bf00ff','#00a3ff']},
  aurora:{label:'Aurora',d:['#8af0d0','#83a7ff'],l:['#087e67','#476bd8']},
  oceano:{label:'Oceano',d:['#6ad5ff','#7b8cff'],l:['#0b6fa4','#4255c9']},
  violeta:{label:'Violeta',d:['#c4a6ff','#ff9ed8'],l:['#6f45c9','#b8327f']},
@@ -24,6 +25,7 @@ const PRESETS={
  mono:{label:'Minimal',d:['#e8edf5','#9aa7ba'],l:['#1b293d','#55657d']}
 };
 const BGS={
+ papel:{label:'Papel / Filme',d:['#0f0a16','#1a1325','#201830','#271d38'],l:['#f8f8f8','#ffffff','#ffffff','#f0eff3'],dx:{ink:'#f6f2fb',muted:'#b9b1c7',muted2:'#8c8399',border:'rgba(255,255,255,.1)'},lx:{ink:'#121212',muted:'#5c5c63',muted2:'#7a7a80',border:'rgba(18,18,18,.12)'}},
  noite:{label:'Noite',d:['#0b1221','#142036','#1a2842','#1d2b43'],l:['#f5f7fc','#ffffff','#f5f8fd','#eef2f9']},
  grafite:{label:'Grafite',d:['#0f1012','#18191c','#1e2024','#232529'],l:['#f4f4f5','#ffffff','#f7f7f8','#ececee']},
  ameixa:{label:'Ameixa',d:['#120d1c','#1d1530','#241a3b','#281e41'],l:['#f8f5fd','#ffffff','#f9f6ff','#efe9fa']},
@@ -31,6 +33,7 @@ const BGS={
  absoluto:{label:'Absoluto',d:['#000000','#0d0d0f','#131316','#18181b'],l:['#faf7f0','#fffdf8','#fbf8f1','#f1ece1']}
 };
 const FONTS={
+ jakarta:{label:'Jakarta',stack:'"Plus Jakarta Sans",-apple-system,"Segoe UI",Arial,sans-serif'},
  sistema:{label:'Sistema',stack:'-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif'},
  arredondada:{label:'Arredondada',stack:'ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",sans-serif'},
  serifada:{label:'Editorial',stack:'"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif'},
@@ -41,11 +44,12 @@ const MASCOT_COLORS=['auto','#8af0d0','#ffd36e','#ff9ebb','#a9b8ff','#ffa86b','#
 const ACCESSORIES={nenhum:'Nenhum',oculos:'Óculos',fones:'Fones',bone:'Boné',laco:'Laço',coroa:'Coroa'};
 const HOME_BLOCKS={mascot:'Mascote',stats:'Números da semana',goals:'Prioridades',today:'Hoje e insights',meetings:'Pendências de reuniões',research:'Convite de pesquisa'};
 
-function defaults(){return {preset:'aurora',accent:'#8af0d0',accent2:'#83a7ff',bg:'noite',fx:'aurora',font:'sistema',size:1,radius:'suave',motion:true,mode:'auto',
+const DESIGN_SYSTEMS={vagafacil:{label:'VagaFácil',desc:'Papel claro, preto, roxo #BF00FF e azul #00A3FF. Plus Jakarta Sans + Barlow Condensed.',set:{preset:'vagafacil',bg:'papel',fx:'nenhum',font:'jakarta',radius:'suave',mode:'light'}},classico:{label:'EVOLVE clássico',desc:'O visual original da Beta: azul-noite, menta e aurora.',set:{preset:'aurora',bg:'noite',fx:'aurora',font:'sistema',radius:'suave',mode:'auto'}}};
+function defaults(){return {ds:'vagafacil',preset:'vagafacil',accent:'#bf00ff',accent2:'#00a3ff',bg:'papel',fx:'nenhum',font:'jakarta',size:1,radius:'suave',motion:true,mode:'light',
  mascot:{name:'Evo',color:'auto',accessory:'nenhum',show:true,sidebar:true,talk:true},
  motto:'Consistência, não perfeição.',myNames:'',emojis:{},home:{mascot:true,stats:true,goals:true,today:true,meetings:true,research:true}}}
 function normalize(c){const d=defaults();c=c&&typeof c==='object'?c:{};const o={...d,...c,mascot:{...d.mascot,...(c.mascot||{})},home:{...d.home,...(c.home||{})},emojis:{...(c.emojis||{})}};
- if(!PRESETS[o.preset]&&o.preset!=='custom')o.preset='aurora';if(!BGS[o.bg])o.bg='noite';if(!['nenhum','aurora','grade','pontos'].includes(o.fx))o.fx='aurora';if(!FONTS[o.font])o.font='sistema';
+ if(!DESIGN_SYSTEMS[o.ds])o.ds='vagafacil';if(!PRESETS[o.preset]&&o.preset!=='custom')o.preset='vagafacil';if(!BGS[o.bg])o.bg='papel';if(!['nenhum','aurora','grade','pontos'].includes(o.fx))o.fx='aurora';if(!FONTS[o.font])o.font='jakarta';
  o.size=Math.max(0,Math.min(3,Number.isInteger(o.size)?o.size:1));if(!['reto','suave','redondo'].includes(o.radius))o.radius='suave';if(!['auto','dark','light'].includes(o.mode))o.mode='auto';
  o.accent=validHex(o.accent,d.accent);o.accent2=validHex(o.accent2,d.accent2);o.motto=String(o.motto||'').slice(0,90);o.myNames=String(o.myNames||'').slice(0,160);
  if(!ACCESSORIES[o.mascot.accessory])o.mascot.accessory='nenhum';o.mascot.name=String(o.mascot.name||'Evo').slice(0,18)||'Evo';
@@ -56,7 +60,7 @@ function normalize(c){const d=defaults();c=c&&typeof c==='object'?c:{};const o={
 function colors(c,theme){const light=theme==='light';let a,b;
  if(c.preset==='custom'){a=c.accent;b=c.accent2;if(light){a=lum(a)>.3?mix(a,'#0d1b2a',.45):a;b=lum(b)>.3?mix(b,'#0d1b2a',.45):b}}
  else{[a,b]=PRESETS[c.preset][light?'l':'d']}
- const [bg,surface,surface2,soft]=BGS[c.bg][light?'l':'d'];return {a,b,bg,surface,surface2,soft,light}}
+ const fill=c.preset!=='custom'&&PRESETS[c.preset][light?'lf':'df'];const B=BGS[c.bg];const [bg,surface,surface2,soft]=B[light?'l':'d'];return {a,b,fa:fill?fill[0]:null,fb:fill?fill[1]:null,bg,surface,surface2,soft,light,extra:B[light?'lx':'dx']||null}}
 
 function apply(c,theme){c=normalize(c);const root=document.documentElement,st=root.style,k=colors(c,theme);
  st.setProperty('--mint',k.a);st.setProperty('--blue',k.b);st.setProperty('--accent-rgb',rgb(k.a).join(','));st.setProperty('--accent2-rgb',rgb(k.b).join(','));
@@ -64,11 +68,12 @@ function apply(c,theme){c=normalize(c);const root=document.documentElement,st=ro
  st.setProperty('--glass',rgba(k.surface,k.light?.9:.82));st.setProperty('--nav',rgba(k.surface,k.light?.93:.9));
  st.setProperty('--hero',k.light?`linear-gradient(120deg,${mix(k.a,'#ffffff',.82)} 0%,${mix(k.b,'#ffffff',.84)} 100%)`:`linear-gradient(120deg,${mix(k.bg,k.a,.26)} 0%,${mix(k.bg,k.b,.3)} 100%)`);
  /* botão principal: em modo claro usa a cor cheia; texto com contraste calculado */
- const g1=k.light?k.a:mix(k.a,'#ffffff',.08),g2=k.light?k.b:mix(k.b,'#ffffff',.08);
- st.setProperty('--btn-a',g1);st.setProperty('--btn-b',g2);st.setProperty('--btn-ink',lum(mix(g1,g2,.5))>.42?'#10202f':'#ffffff');
+ const g1=k.fa||(k.light?k.a:mix(k.a,'#ffffff',.08)),g2=k.fb||(k.light?k.b:mix(k.b,'#ffffff',.08));
+ for(const key of ['ink','muted','muted2','border']){if(k.extra)st.setProperty('--'+key,k.extra[key]);else st.removeProperty('--'+key)}
+ st.setProperty('--btn-a',g1);st.setProperty('--btn-b',g2);st.setProperty('--btn-ink',lum(mix(g1,g2,.5))>.42?'#10202f':'#ffffff');st.setProperty('--fill-a',g1);st.setProperty('--fill-b',g2);
  st.setProperty('--orbit-core',k.light?mix(k.a,'#ffffff',.88):mix(k.bg,k.a,.18));
  st.setProperty('--font',FONTS[c.font].stack);st.setProperty('--ui-scale',SIZES[c.size]);
- root.dataset.fx=c.fx;root.dataset.radius=c.radius;root.dataset.motion=c.motion?'on':'off';root.dataset.font=c.font;
+ root.dataset.ds=c.ds;root.dataset.fx=c.fx;root.dataset.radius=c.radius;root.dataset.motion=c.motion?'on':'off';root.dataset.font=c.font;
  const tag=document.querySelector('meta[name="theme-color"]');if(tag)tag.content=k.bg;return k}
 
 function surprise(){const pick=o=>o[Math.floor(Math.random()*o.length)];const hue=()=>{const h=Math.random()*360,s=.72,l=.72;const f=n=>{const q=(n+h/30)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(q-3,9-q,1))};return hex([f(0)*255,f(8)*255,f(4)*255])};
@@ -192,6 +197,6 @@ function parse(input,opts={}){const me=names(opts.myNames);const lines=String(in
 /* Converte HTML (Docs exportado) em texto simples preservando quebras */
 function htmlToText(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');doc.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));doc.querySelectorAll('li').forEach(li=>li.prepend('- '));doc.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr').forEach(el=>el.append('\n'));return (doc.body?.textContent||'').replace(/\n{3,}/g,'\n\n')}
 
-window.EvolvePlus={PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
+window.EvolvePlus={DESIGN_SYSTEMS,lum,PRESETS,BGS,FONTS,SIZES,MASCOT_COLORS,ACCESSORIES,HOME_BLOCKS,MOODS,STAGES,defaults,normalize,apply,colors,surprise,mix,
  mascot:{svg,mood,line,levelFromXp},suggestions,TEMPLATES,meetings:{parse,htmlToText,dueFrom,names}};
 })();
